@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本九州熊本福福岡之旅 | 2025 Nov-Dec</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-gray: #666;
+            --kumamon-black: #000;
+            --kumamon-red: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070&auto=format&fit=crop'); /* Kumamoto Castle vibe */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1.5s ease-out;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            animation: fadeInUp 2s ease-out;
+            font-weight: 300;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Intro Text */
+        .intro-text {
+            text-align: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .intro-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Itinerary Cards (Accordion) */
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+            cursor: pointer;
+            border-left: 5px solid transparent;
+        }
+
+        .day-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .day-card:nth-child(1) { border-left-color: #ff9f43; } /* Day 1 */
+        .day-card:nth-child(2) { border-left-color: #54a0ff; } /* Day 2 */
+        .day-card:nth-child(3) { border-left-color: #1dd1a1; } /* Day 3 */
+        .day-card:nth-child(4) { border-left-color: #ff6b6b; } /* Day 4 */
+        .day-card:nth-child(5) { border-left-color: #5f27cd; } /* Day 5 */
+
+        .day-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .day-title h2 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .day-date {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .day-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background: #fdfdfd;
+            border-top: 1px solid #eee;
+        }
+
+        .timeline {
+            padding: 20px;
+            list-style: none;
+        }
+
+        .timeline li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            border-left: 2px solid #ddd;
+        }
+
+        .timeline li::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-time {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .timeline-desc {
+            color: #444;
+        }
+
+        /* Friendly Tip Box */
+        .friendly-tip {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            margin: 10px 20px 20px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer & Button */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: #fff;
+        }
+
+        .btn-confirm {
+            padding: 15px 40px;
+            background: var(--kumamon-red);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-confirm:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            animation: popIn 0.3s ease-out;
+        }
+
+        .modal h3 {
+            color: var(--kumamon-red);
+            margin-bottom: 15px;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #eee;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .timeline li { padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>日本九州之旅</h1>
+        <p class="subtitle">福岡・熊本・由布院 | 2025.11.29 - 12.03</p>
+        <div class="scroll-down" onclick="scrollToItinerary()">
+            <span>⬇</span>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro-text" id="intro">
+            <h3>準備好出發了嗎？</h3>
+            <p>這是一趟關於美食、溫泉與自然美景的旅程。<br>我們為您整理了這 5 天的重點，輕輕點擊每一天查看詳情。</p>
+        </div>
+
+        <div id="itinerary-list">
+            
+            <div class="day-card">
+                <div class="day-header">
+                    <div class="day-title">
+                        <h2>第 1 天：抵達與熊本城</h2>
+                        <span class="day-date">11/29 (六) 福岡 ➔ 熊本</span>
+                    </div>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="day-content">
+                    <ul class="timeline">
+                        <li><span class="timeline-time">11:15</span> 抵達福岡國際機場 (BR106)</li>
+                        <li><span class="timeline-time">13:22</span> 取車：Budget Rent-A-Car (兩台 Serena) <br><small>📍 福岡機場國際線航廈店</small></li>
+                        <li><span class="timeline-time">14:23</span> 全家便利商店補給 (買點路上吃的)</li>
+                        <li><span class="timeline-time">15:58</span> 熊本熊廣場 <br><small>⏰ 必看：16:30 熊本熊部長表演</small></li>
+                        <li><span class="timeline-time">17:41</span> 櫻之馬場 城彩苑 (吃小吃、逛紀念品)</li>
+                        <li><span class="timeline-time">20:17</span> 入住：熊本城景觀舒適公寓飯店</li>
+                        <li><span class="timeline-time">21:22</span> 晚餐：馬櫻 銀座通店 (已訂位)</li>
+                    </ul>
+                    <div class="friendly-tip">
+                        💡 <b>貼心提醒：</b> 在機場取車時，記得把「台灣駕照」和「日文譯本」拿在手上，缺一不可喔！
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    <div class="day-title">
+                        <h2>第 2 天：阿蘇火山與由布院</h2>
+                        <span class="day-date">11/30 (日) 熊本 ➔ 大分</span>
+                    </div>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="day-content">
+                    <ul class="timeline">
+                        <li><span class="timeline-time">11:50</span> 飯店退房出發</li>
+                        <li><span class="timeline-time">13:57</span> 熊本熊廣場 (若昨天沒看到，今日 11:30/14:00 有表演)</li>
+                        <li><span class="timeline-time">19:33</span> 草千里 (草千里之濱) - 絕美拍照點</li>
+                        <li><span class="timeline-time">21:15</span> 大觀峰展望所 - 眺望阿蘇五岳</li>
+                        <li><span class="timeline-time">23:24</span> 湯布院花卉村 (童話般的小鎮)</li>
+                        <li><span class="timeline-time">00:25</span> 湯之坪街道 & 金鱗湖 (晨霧或夜景都很美)</li>
+                        <li><span class="timeline-time">--:--</span> 必吃：Milch 布丁半熟起司蛋糕</li>
+                        <li><span class="timeline-time">宿</span> Yoshino Sakura 湯めぐりの館 吉野桜</li>
+                    </ul>
+                    <div class="friendly-tip">
+                        🚗 <b>駕駛注意：</b> 今天要去阿蘇山區，山路比較蜿蜒，開車請保持車距。如果看到絕景，記得停在安全的地方再拍照！
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    <div class="day-title">
+                        <h2>第 3 天：野生動物與太宰府</h2>
+                        <span class="day-date">12/01 (一) 大分 ➔ 福岡</span>
+                    </div>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="day-content">
+                    <ul class="timeline">
+                        <li><span class="timeline-time">09:00</span> 民宿出發 (早上先去超商買早餐)</li>
+                        <li><span class="timeline-time">10:38</span> 九州自然動物園 (African Safari) <br><small>🦁 親子必去！可以近距離餵食獅子大象</small></li>
+                        <li><span class="timeline-time">15:25</span> 太宰府天滿宮 (求學業、摸御神牛)</li>
+                        <li><span class="timeline-time">16:57</span> Check-in: TABISAI HOTEL TERRACE 博多</li>
+                        <li><span class="timeline-time">18:03</span> 博多站還車 (Budget 博多站筑紫口店)</li>
+                        <li><span class="timeline-time">19:30</span> 晚餐：燒肉 大東園 本店 (已訂位 5人)</li>
+                    </ul>
+                    <div class="friendly-tip">
+                        🥩 <b>美食提醒：</b> 今晚是大東園燒肉！訂位時間是 19:30，記得準時到，別讓和牛等太久啦～
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    <div class="day-title">
+                        <h2>第 4 天：福岡市區購物日</h2>
+                        <span class="day-date">12/02 (二) 福岡市區</span>
+                    </div>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="day-content">
+                    <ul class="timeline">
+                        <li><span class="timeline-time">08:00</span> 博多運河城 (Canal City) <br><small>🛍️ 購物、拉麵競技場、水舞秀</small></li>
+                        <li><span class="timeline-time">10:37</span> 天神地下街 (好逛又可以避雨)</li>
+                        <li><span class="timeline-time">--:--</span> 自由活動 / 採購藥妝電器</li>
+                        <li><span class="timeline-time">宿</span> TABISAI HOTEL TERRACE 博多</li>
+                    </ul>
+                    <div class="friendly-tip">
+                        🎁 <b>購物攻略：</b> 別忘了用行程表附的 BicCamera 10%+7% 優惠券和唐吉訶德優惠券喔！護照要隨身攜帶才能退稅。
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    <div class="day-title">
+                        <h2>第 5 天：滿載而歸</h2>
+                        <span class="day-date">12/03 (三) 福岡 ➔ 桃園</h2>
+                    </div>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="day-content">
+                    <ul class="timeline">
+                        <li><span class="timeline-time">08:00</span> 飯店 Check-out</li>
+                        <li><span class="timeline-time">--:--</span> 最後衝刺 / 機場免稅店</li>
+                        <li><span class="timeline-time">17:55</span> 抵達福岡國際機場 (準備搭乘 20:55 班機)</li>
+                        <li><span class="timeline-time">22:35</span> 抵達桃園機場 (溫暖的家)</li>
+                    </ul>
+                    <div class="friendly-tip">
+                        ✈️ <b>最後提醒：</b> 回程行李如果變多了，記得先秤一下重量。機場一定要預留時間通關喔！
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <button class="btn-confirm" id="btn-confirm">我知道了，出發！</button>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>旅途愉快！</h3>
+            <p>最重要的不是去了哪裡，而是和誰一起去。<br>祝大家這 5 天玩得開心，平安順利！<br><br>🚗 💨</p>
+            <button class="close-modal" id="close-modal">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe elements
+        document.querySelectorAll('.day-card').forEach(card => observer.observe(card));
+        observer.observe(document.querySelector('.intro-text'));
+
+        // Accordion Logic
+        document.querySelectorAll('.day-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('.toggle-icon');
+                
+                // Toggle current
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.style.transform = "rotate(0deg)";
+                    icon.textContent = "+";
+                } else {
+                    // Close others (optional, keeping multiple open is often better for comparison)
+                    // document.querySelectorAll('.day-content').forEach(c => c.style.maxHeight = null);
+                    
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = "rotate(180deg)";
+                    icon.textContent = "−";
+                }
+            });
+        });
+
+        // Scroll Down Button
+        function scrollToItinerary() {
+            document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('modal');
+        const btnConfirm = document.getElementById('btn-confirm');
+        const btnClose = document.getElementById('close-modal');
+
+        btnConfirm.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        btnClose.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
